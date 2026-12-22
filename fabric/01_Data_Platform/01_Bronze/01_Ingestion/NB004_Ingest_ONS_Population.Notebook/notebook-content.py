@@ -22,7 +22,84 @@
 
 # MARKDOWN ********************
 
-# # Ingest population data from the Office for National Statistics (ONS)
+# # NB004 | Bronze Ingestion: ONS Population Estimates
+# 
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** Office for National Statistics  
+# **Dataset:** Population Estimates  
+# **Notebook:** `NB004_Ingest_ONS_Population`
+# 
+# ## Purpose
+# 
+# This notebook ingests official population estimates into Microsoft Fabric.
+# 
+# Population estimates provide the denominators required to calculate population-based rates and compare health outcomes across geographical areas.
+# 
+# They also support population trend analysis and forecasting.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | ONS population estimates | [Population estimates for England and Wales](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales) |
+# | Population estimates time series | [ONS Population Estimates Time Series](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatestimeseriesdataset) |
+# | ONS API | [ONS Developer Hub](https://developer.ons.gov.uk/) |
+# 
+# ## Input Data
+# 
+# The notebook uses configured ONS population data.
+# 
+# Depending on the source publication, data may include:
+# 
+# - Geography code.
+# - Population estimate.
+# - Reference year.
+# - Age.
+# - Sex.
+# - Geographic level.
+# 
+# The actual source structure must be verified against the configured dataset.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Retrieve or read the configured population dataset.
+# 2. Validate source availability.
+# 3. Inspect source columns.
+# 4. Profile population values and datatypes.
+# 5. Validate geography identifiers.
+# 6. Preserve reference years.
+# 7. Add ingestion metadata.
+# 8. Write source records into Bronze.
+# 9. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Expected content:** Population estimates with their original geographic and temporal dimensions.
+# 
+# ## Downstream Usage
+# 
+# Population estimates support:
+# 
+# - Population-based health rates.
+# - Demographic analysis.
+# - Health inequality comparisons.
+# - Population forecasting.
+# - Population-weighted analytical measures.
+# 
+# ## Important Considerations
+# 
+# - Mid-year population estimates generally refer to 30 June.
+# - Population estimates may be revised.
+# - Geography boundaries may change.
+# - Age and sex categories must be preserved.
+# - Census counts and annual population estimates are not interchangeable.
+# - Denominators must match the numerator's geography, population definition and reporting period.
+# 
+# **Design principle:** Preserve official population estimates and their statistical reference periods.
+
 
 # MARKDOWN ********************
 

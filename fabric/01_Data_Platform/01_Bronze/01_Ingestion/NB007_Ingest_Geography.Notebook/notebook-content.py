@@ -22,9 +22,92 @@
 
 # MARKDOWN ********************
 
-# # Ingest Geography data
+# # NB007 | Bronze Ingestion: ONS Geography Lookup
 # 
-# Geography ingests ONS geographical reference data into the Bronze Lakehouse
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** Office for National Statistics  
+# **Dataset:** ONS Geography Lookup  
+# **Notebook:** `NB007_Ingest_Geography`
+# 
+# ## Purpose
+# 
+# This notebook ingests official ONS geographical reference data into Microsoft Fabric.
+# 
+# Geographical reference data enables datasets from different sources to be related using consistent geographic identifiers.
+# 
+# It provides the foundation for integrating Census, deprivation, population and public-health indicators.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | ONS Geography Portal | *A potentially unsafe link has been removed* |
+# | Geography lookup | [OA 2021 to LSOA, MSOA and LAD Exact-Fit Lookup](https://geoportal.statistics.gov.uk/datasets/b9ca90c10aaa4b8d9791e9859a38ca67_0/explore) |
+# 
+# ## Input Data
+# 
+# The notebook reads the configured ONS geography CSV from the Bronze Lakehouse.
+# 
+# **Expected source location:**
+# 
+# `Files/bronze/ons_geography/ons_geography_lookup_2021.csv`
+# 
+# The recommended ONS lookup contains geographical identifiers including:
+# 
+# - `OA21CD`
+# - `LSOA21CD`
+# - `MSOA21CD`
+# - `LAD22CD`
+# 
+# The actual column names and geographic reference years must be validated against the uploaded file.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Read the geography lookup CSV.
+# 2. Validate source file availability.
+# 3. Profile source columns and datatypes.
+# 4. Normalise column names for Spark compatibility.
+# 5. Identify geography code columns.
+# 6. Validate identifier formats.
+# 7. Check geographical relationships.
+# 8. Preserve original geographical records.
+# 9. Add ingestion metadata.
+# 10. Calculate source file hash.
+# 11. Write records into Bronze.
+# 12. Verify source and target counts.
+# 13. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Delta table:** `geography_lookup_raw`
+# 
+# **Audit table:** `ingestion_audit`
+# 
+# ## Downstream Usage
+# 
+# Geography data supports:
+# 
+# - Geographic harmonisation.
+# - Census and deprivation integration.
+# - Population-health comparisons.
+# - Geographic dimensional modelling.
+# - Health inequality analysis.
+# - Regional and local authority reporting.
+# 
+# ## Important Considerations
+# 
+# - LSOA, MSOA and LAD reference years must be preserved.
+# - The same LSOA may appear in multiple source rows because the lookup is at Output Area level.
+# - Do not remove valid source duplicates in Bronze.
+# - Do not assume all geographical datasets use identical boundaries.
+# - NHS organisational geographies require separate reference mappings.
+# - Geographic harmonisation belongs in Silver.
+# 
+# **Design principle:** Preserve official geographic relationships and their reference years to support accurate downstream integration.
+
 
 # MARKDOWN ********************
 

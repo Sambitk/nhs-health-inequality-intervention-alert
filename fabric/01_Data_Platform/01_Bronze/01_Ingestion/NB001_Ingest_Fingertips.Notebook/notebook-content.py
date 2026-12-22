@@ -22,14 +22,85 @@
 
 # MARKDOWN ********************
 
-# # ============================================
-# # NB001_Ingest_Fingertips
-# #
-# # Purpose:
-# # - Extract indicator data from OHID Fingertips
-# # - Persist raw data to Bronze Lakehouse
-# # - Capture ingestion metadata
-# # ============================================
+# # NB001 | Bronze Ingestion: OHID Fingertips
+# 
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** Office for Health Improvement and Disparities (OHID)  
+# **Dataset:** Fingertips Public Health Profiles  
+# **Notebook:** `NB001_Ingest_Fingertips`
+# 
+# ## Purpose
+# 
+# This notebook ingests public-health indicators from the OHID Fingertips platform into the Microsoft Fabric Bronze Lakehouse.
+# 
+# Fingertips provides indicators covering population health, health outcomes, wider determinants of health and health inequalities.
+# 
+# The ingested data forms a foundation for identifying geographical variations, analysing trends and supporting evidence-based intervention planning.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | Fingertips portal | *A potentially unsafe link has been removed* |
+# | API documentation | *A potentially unsafe link has been removed* |
+# | API guidance | [Fingertips API guidance](https://fingertips.phe.org.uk/profile/guidance/supporting-information/api) |
+# | API user guide | [Fingertips API Guide (PDF)](https://fingertips.phe.org.uk/documents/fingertips_api_guide.pdf) |
+# 
+# ### Input Configuration
+# 
+# The notebook uses configured indicator identifiers to retrieve selected public-health data.
+# 
+# Important configuration includes:
+# 
+# - Indicator IDs
+# - API endpoint
+# - Request headers
+# - Geographic coverage
+# - Source reporting periods
+# 
+# Indicator definitions and available geographies should be checked before adding new indicators.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Retrieve configured indicators from the Fingertips API.
+# 2. Validate HTTP responses and source content.
+# 3. Combine retrieved indicator records.
+# 4. Profile source columns and datatypes.
+# 5. Handle technical datatype compatibility.
+# 6. Preserve indicator values and source metadata.
+# 7. Add ingestion metadata.
+# 8. Write the data into Bronze Delta storage.
+# 9. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Expected content:** Raw public-health indicator observations, including available geography, reporting period, indicator values and supporting metadata.
+# 
+# ## Downstream Usage
+# 
+# The dataset supports:
+# 
+# - Health inequality analysis.
+# - Geographic comparisons.
+# - Public-health trend analysis.
+# - Health indicator modelling.
+# - Population-health intelligence.
+# 
+# Business-level harmonisation and analytical transformations belong in the Silver layer.
+# 
+# ## Important Considerations
+# 
+# - Indicators have different reporting frequencies.
+# - Geographic coverage varies between indicators.
+# - Some observations may be suppressed or unavailable.
+# - Confidence intervals and indicator definitions must be preserved.
+# - Missing values must not automatically be interpreted as zero.
+# 
+# **Design principle:** Preserve source-level public-health evidence before applying analytical transformations.
+
 
 # MARKDOWN ********************
 

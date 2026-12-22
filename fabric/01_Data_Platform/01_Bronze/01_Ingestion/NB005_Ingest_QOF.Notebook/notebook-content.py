@@ -22,9 +22,83 @@
 
 # MARKDOWN ********************
 
-# # Ingest Quality and Outcomes Framework (QOF) data into the Bronze Lakehouse
+# # NB005 | Bronze Ingestion: Quality and Outcomes Framework
 # 
-# QOF prevalence measures recorded disease prevalence, not necessarily true population prevalence. Diagnosis rates and clinical coding influence the figures
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** NHS England  
+# **Dataset:** Quality and Outcomes Framework (QOF)  
+# **Notebook:** `NB005_Ingest_QOF`
+# 
+# ## Purpose
+# 
+# This notebook ingests publicly available Quality and Outcomes Framework data into Microsoft Fabric.
+# 
+# QOF provides information about recorded disease prevalence and achievement against selected clinical and public-health indicators in general practice.
+# 
+# The dataset supports analysis of population health needs and variation in recorded primary-care outcomes.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | QOF online database | [NHS QOF Database](https://qof.digital.nhs.uk/index.asp) |
+# | QOF publication | [QOF 2025–26](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26) |
+# | Technical documentation | [QOF Technical Annex](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex) |
+# 
+# ## Input Data
+# 
+# The notebook ingests the configured QOF publication files.
+# 
+# Depending on the selected dataset, records may contain:
+# 
+# - GP practice identifiers.
+# - Reporting year.
+# - Clinical indicator identifiers.
+# - Disease prevalence.
+# - Achievement measures.
+# - Personalised care adjustments.
+# - Organisational geography.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Read the configured QOF source.
+# 2. Validate source availability and file format.
+# 3. Inspect source columns and datatypes.
+# 4. Preserve GP practice identifiers.
+# 5. Validate required reporting fields.
+# 6. Profile missing values.
+# 7. Apply technical schema adjustments.
+# 8. Add ingestion metadata.
+# 9. Write the source data into Bronze.
+# 10. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Expected content:** QOF source records with reporting-period and organisational identifiers.
+# 
+# ## Downstream Usage
+# 
+# QOF data supports:
+# 
+# - Analysis of recorded chronic disease prevalence.
+# - Primary-care variation analysis.
+# - Health inequality modelling.
+# - Population-health risk assessment.
+# - Identification of areas requiring further investigation.
+# 
+# ## Important Considerations
+# 
+# - QOF recorded prevalence is not necessarily equivalent to true disease prevalence.
+# - Indicator definitions can change between reporting years.
+# - Practice participation and organisational boundaries may change.
+# - Achievement indicators require careful interpretation.
+# - Personalised care adjustments must not be confused with missing observations.
+# 
+# **Design principle:** Preserve QOF clinical and organisational context before integrating it with wider population-health datasets.
+
 
 # MARKDOWN ********************
 

@@ -22,9 +22,81 @@
 
 # MARKDOWN ********************
 
-# # Ingest Workforce 
+# # NB006 | Bronze Ingestion: NHS Workforce Statistics
 # 
-# Ingest NHS workforce statistics into the Bronze Lakehouse
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** NHS England  
+# **Dataset:** NHS Workforce Statistics  
+# **Notebook:** `NB006_Ingest_Workforce`
+# 
+# ## Purpose
+# 
+# This notebook ingests published NHS workforce statistics into Microsoft Fabric.
+# 
+# Workforce information provides context for understanding healthcare capacity, staffing distribution and potential differences in service resources across geographical areas.
+# 
+# It supports the platform's broader objective of combining population health needs with healthcare resource information.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | Workforce statistics | [NHS Workforce Statistics](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/january-2026) |
+# | Example publication | [NHS Workforce Statistics, January 2026](https://digital.nhs.uk/data-and-information/publications/statistical/nhs-workforce-statistics/january-2026) |
+# 
+# ## Input Data
+# 
+# The notebook ingests the configured NHS workforce publication files.
+# 
+# Depending on the selected dataset, fields may include:
+# 
+# - Organisation identifier.
+# - Reporting period.
+# - Staff group.
+# - Headcount.
+# - Full-time equivalent (FTE).
+# - Organisational or regional geography.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Read the configured workforce source.
+# 2. Validate source file availability.
+# 3. Inspect source schema and datatypes.
+# 4. Validate required workforce fields.
+# 5. Preserve organisational identifiers.
+# 6. Profile missing or invalid values.
+# 7. Add ingestion metadata.
+# 8. Write source records into Bronze.
+# 9. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Expected content:** NHS workforce observations with source reporting periods, staff classifications and organisational identifiers.
+# 
+# ## Downstream Usage
+# 
+# Workforce data supports:
+# 
+# - Healthcare resource analysis.
+# - Workforce capacity comparisons.
+# - Workforce trend analysis.
+# - Population-to-workforce ratios.
+# - Healthcare capacity forecasting.
+# 
+# ## Important Considerations
+# 
+# - Headcount and FTE are different measures.
+# - Staff groups and classifications may change over time.
+# - Organisational boundaries may change.
+# - Hospital and Community Health Services workforce statistics do not cover all primary-care staff.
+# - Workforce figures should not automatically be interpreted as available clinical capacity.
+# - Organisation-level data must be mapped carefully before geographical comparisons.
+# 
+# **Design principle:** Preserve workforce measures and organisational classifications before integrating them with population-health data.
+
 
 # MARKDOWN ********************
 

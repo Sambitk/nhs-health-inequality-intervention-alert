@@ -21,17 +21,89 @@
 
 # MARKDOWN ********************
 
-# # Ingest ONS Census data into Bronze
+# # NB002 | Bronze Ingestion: ONS Census 2021
 # 
-# **Population Health Intelligence | Microsoft Fabric | Bronze ingestion**
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** Office for National Statistics (ONS)  
+# **Dataset:** Census 2021  
+# **Notebook:** `NB002_Ingest_Census`
 # 
-# This notebook ingests selected **ONS Census 2021** topic datasets using the official ONS dataset API. It discovers the latest published version for each dataset, retrieves its CSV download URL, saves the original CSV to Lakehouse Files, and appends a source-preserving snapshot to a Bronze Delta table.
+# ## Purpose
 # 
-# **Default topics:** TS007A (age bands), TS008 (sex), TS021 (ethnic group), TS037 (general health), TS038 (disability). These are configurable. **Geography:** each ONS published CSV has its own available geographic scope; the notebook does not claim all files are LSOA/MSOA. Inspect geography fields and choose comparable datasets for Silver joins.
+# This notebook ingests selected Census 2021 datasets into Microsoft Fabric.
 # 
-# **Prerequisites:** Microsoft Fabric PySpark notebook, default Lakehouse attached, outbound access to ONS download endpoints. `requests` and `pandas` available. Set `DRY_RUN=True` to inspect metadata only.
+# Census data provides demographic and socioeconomic information required to understand population characteristics and differences between geographical areas.
 # 
-# **Bronze principles:** no deduplication of source observations, no replacement of missing values, no inferred numerical coercion. Store raw CSV and a queryable string-typed copy plus ingestion metadata. Identical source versions are skipped by default; different versions are appended.
+# It supports analysis of how population composition, housing, employment, ethnicity, disability and other characteristics relate to health outcomes.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | ONS Census | *A potentially unsafe link has been removed* |
+# | Census dataset explorer | [Create a custom dataset](https://www.ons.gov.uk/datasets/create) |
+# | ONS API | [ONS Developer Hub](https://developer.ons.gov.uk/) |
+# | Census API guidance | *A potentially unsafe link has been removed* |
+# | Custom dataset API | [Create Census datasets using the API](https://developer.ons.gov.uk/createyourowndataset/) |
+# 
+# ## Input Data
+# 
+# The notebook ingests configured Census 2021 topic-summary datasets.
+# 
+# Potential subjects include:
+# 
+# - Population characteristics.
+# - Age distribution.
+# - Ethnic group.
+# - General health.
+# - Disability.
+# - Economic activity.
+# - Housing and household characteristics.
+# 
+# Dataset identifiers must be taken from the actual notebook configuration.
+# 
+# For example, ONS topic summaries use identifiers such as `TS008`.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Retrieve configured Census datasets.
+# 2. Validate dataset availability and API responses.
+# 3. Preserve source geography identifiers.
+# 4. Inspect source schemas.
+# 5. Profile missing values and datatypes.
+# 6. Apply technical conversions required for Spark compatibility.
+# 7. Add ingestion metadata.
+# 8. Store source observations in Bronze.
+# 9. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Source-file convention:**
+# 
+# `Files/bronze/ons_census_2021/`
+# 
+# ## Downstream Usage
+# 
+# Census data supports:
+# 
+# - Demographic profiling.
+# - Population segmentation.
+# - Geographic health inequality analysis.
+# - Population vulnerability analysis.
+# - Health inequality risk features.
+# 
+# ## Important Considerations
+# 
+# - Census 2021 is a reference-period dataset, not a current population estimate.
+# - Census geography must be explicitly identified.
+# - Different topic summaries may have different categories and dimensions.
+# - Suppressed, missing or special values must retain their intended meaning.
+# - Census data should not be treated as directly interchangeable with annual population estimates.
+# 
+# **Design principle:** Preserve demographic observations and their original geographic and statistical context.
 
 
 # CELL ********************

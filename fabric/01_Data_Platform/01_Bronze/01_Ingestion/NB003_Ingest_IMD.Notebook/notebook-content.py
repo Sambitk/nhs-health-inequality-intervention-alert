@@ -22,19 +22,83 @@
 
 # MARKDOWN ********************
 
-# # Purpose
+# # NB003 | Bronze Ingestion: Index of Multiple Deprivation
 # 
-# Ingest the English Indices of Deprivation 2025 dataset into the Bronze Lakehouse.
+# **Project:** Population Health Intelligence Platform  
+# **Layer:** Bronze  
+# **Source:** UK Government  
+# **Dataset:** English Indices of Deprivation  
+# **Notebook:** `NB003_Ingest_IMD`
 # 
-# ## Processing steps
+# ## Purpose
 # 
-# Download the official CSV.
-# Validate the source.
-# Inspect the dataset and schema.
-# Add ingestion metadata.
-# Convert to a Spark DataFrame.
-# Persist to a Delta table.
-# Validate ingestion results.
+# This notebook ingests the English Index of Multiple Deprivation (IMD) dataset into Microsoft Fabric.
+# 
+# IMD measures relative deprivation across small geographical areas in England.
+# 
+# The dataset provides an important socioeconomic dimension for analysing inequalities in health outcomes, healthcare access and population vulnerability.
+# 
+# ## Source Data and Documentation
+# 
+# | Resource | Link |
+# |---|---|
+# | IMD collection | [English Indices of Deprivation](https://www.gov.uk/government/collections/english-indices-of-deprivation) |
+# | IMD 2019 | [English Indices of Deprivation 2019](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019) |
+# 
+# ## Input Data
+# 
+# The notebook ingests the configured IMD release.
+# 
+# Typical fields include:
+# 
+# - LSOA identifier.
+# - IMD rank.
+# - IMD decile.
+# - Deprivation scores, where included.
+# - Deprivation domain measures, where included.
+# 
+# The exact fields depend on the selected release and source file.
+# 
+# ## Processing Responsibilities
+# 
+# 1. Read the configured IMD source file.
+# 2. Validate source availability.
+# 3. Inspect source column names and datatypes.
+# 4. Validate required deprivation fields.
+# 5. Preserve LSOA identifiers.
+# 6. Profile missing or invalid values.
+# 7. Apply technical datatype conversions.
+# 8. Add ingestion metadata.
+# 9. Write the data to Bronze.
+# 10. Record ingestion outcomes.
+# 
+# ## Output
+# 
+# **Lakehouse:** `Lakehouse_Bronze`
+# 
+# **Expected content:** Source deprivation measures indexed by LSOA.
+# 
+# ## Downstream Usage
+# 
+# IMD data supports:
+# 
+# - Deprivation-based population segmentation.
+# - Health inequality comparisons.
+# - Identification of highly deprived communities.
+# - Socioeconomic risk modelling.
+# - Intervention prioritisation.
+# 
+# ## Important Considerations
+# 
+# - IMD measures relative deprivation.
+# - A rank is not an absolute measure of deprivation.
+# - IMD decile 1 represents the most deprived 10% of areas.
+# - Different IMD releases may use different geographic boundaries.
+# - The source release year must be preserved.
+# - Do not compare ranks across releases as though they measure absolute change.
+# 
+# **Design principle:** Preserve deprivation measures and their source reference year before geographic harmonisation.
+
 
 # CELL ********************
 
