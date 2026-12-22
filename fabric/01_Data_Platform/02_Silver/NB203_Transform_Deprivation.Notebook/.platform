@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB203_Transform_Deprivation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "09f8b5f8-69b1-a8e9-4060-11b219b4804b"
+  }
+}

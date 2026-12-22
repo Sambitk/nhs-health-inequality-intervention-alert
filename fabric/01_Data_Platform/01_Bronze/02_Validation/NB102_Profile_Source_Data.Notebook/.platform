@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Lakehouse",
-    "displayName": "bronze_lake"
+    "type": "Notebook",
+    "displayName": "NB102_Profile_Source_Data"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "0d08f191-b35e-a17f-4dac-7b7ccf71578f"
+    "logicalId": "39f0f813-56d9-88d1-4bec-a55c6623d85e"
   }
 }

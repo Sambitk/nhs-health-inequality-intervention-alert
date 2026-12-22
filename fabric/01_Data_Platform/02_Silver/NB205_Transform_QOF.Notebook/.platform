@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB205_Transform_QOF"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0bdea1c7-d96a-9215-4fec-090c3bd2dd98"
+  }
+}

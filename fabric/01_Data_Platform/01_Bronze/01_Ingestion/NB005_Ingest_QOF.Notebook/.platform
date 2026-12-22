@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB005_Ingest_QOF"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "41bf5dcb-baa8-b64d-44ef-784373c28109"
+  }
+}

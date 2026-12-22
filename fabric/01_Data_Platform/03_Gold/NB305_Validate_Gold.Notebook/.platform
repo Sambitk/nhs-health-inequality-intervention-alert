@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB305_Validate_Gold"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "28bc1c2c-3adb-b624-4e13-ce1379a35683"
+  }
+}

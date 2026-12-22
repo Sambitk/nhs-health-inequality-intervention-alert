@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB001_Ingest_Fingertips"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5973faf2-7888-b963-4047-796cae36c8c5"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB201_Transform_Geography"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ee9a30ba-3cab-b45a-4723-a20a818c37c7"
+  }
+}

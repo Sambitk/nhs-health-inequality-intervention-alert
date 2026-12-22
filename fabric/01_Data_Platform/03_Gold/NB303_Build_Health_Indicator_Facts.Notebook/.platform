@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB303_Build_Health_Indicator_Facts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7ba960ce-9d2a-99dc-4d96-690387b23409"
+  }
+}

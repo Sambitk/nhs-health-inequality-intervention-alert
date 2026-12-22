@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB007_Ingest_Geography"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1711ec9f-01af-8a27-4441-0042e1aacb89"
+  }
+}
